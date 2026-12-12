@@ -24,4 +24,6 @@ void wypisz_skorowidz(const skorowidz_t *skorowidz);
 /* Zwalnia całą pamięć dynamiczną zaalokowaną wewnątrz struktury skorowidza. */
 void zwolnij_skorowidz(skorowidz_t *skorowidz);
 
+void dodaj_jesli_ma(char* linia, int nr_linii, skorowidz_t skorowidz);
+
 #endif /* SKOROWIDZ_H */

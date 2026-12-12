@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "skorowidz.h"
+#include <ctype.h>
 
 #define POCZATKOWA_POJEMNOSC_LINII 4
 
@@ -74,6 +76,17 @@ void wypisz_skorowidz(const skorowidz_t *skorowidz) {
             printf("\n");
         } else {
             printf("nie napotkano słowa \"%s\"\n", skorowidz->slowa[i]);
+        }
+    }
+}
+
+void dodaj_jesli_ma(char* linia, int nr_linii, skorowidz_t skorowidz)
+{
+    for(int i= 0; i < skorowidz.ile_slow; i++ ){
+        char* p;
+        if( (p = strstr( linia, skorowidz.slowa[i])) != NULL ) {
+            if ((p == linia || !isalnum(*(p-1))) && !isalnum(*(p + strlen(skorowidz.slowa[i])) ))
+                dodaj_pozycje_skorowidza( &skorowidz, i, nr_linii );
         }
     }
 }

@@ -1,5 +1,5 @@
 #include <stdlib.h>
-
+#include "tablica_dynamiczna.h"
 int inicjalizacja_tablicy(tab_dym_t *tablica, int poczatkowa_dlugosc) {
     if (tablica == NULL || poczatkowa_dlugosc <= 0) {
         return 0;
