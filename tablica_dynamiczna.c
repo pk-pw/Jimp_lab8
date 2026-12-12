@@ -1,11 +1,5 @@
 #include <stdlib.h>
 
-typedef struct {
-    int max_dlugosc;
-    int liczba_elementow;
-    int *wartosci;
-} tab_dym_t;
-
 int inicjalizacja_tablicy(tab_dym_t *tablica, int poczatkowa_dlugosc) {
     if (tablica == NULL || poczatkowa_dlugosc <= 0) {
         return 0;
